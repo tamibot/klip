@@ -14,7 +14,7 @@ Apache-2.0. Local-first: no telemetry, no account, no server. Site: tamibot.gith
 | `main` | 9acede2 (this file). Code unchanged since 3176f39 (1-Nov). |
 | PR **#11** `fix/macos27` | Open. Merges Miguel's `mike/macos27` (macOS 27 build, transcriber fixes, area text) on top of `main`. 93/93 tests passed locally on macOS 27.2.1 + CLT 27.2 (12-Nov). Mergeable. |
 | PR **#10** (Miguel's fork, area text) | Open; its commit is inside #11 and closes when #11 lands. |
-| CI | **Has not run since 2-Nov.** `macos-14` lost its hosted runners: every job was cancelled within a second (#11 on 12-Nov, `main` on 15-Dec). #11 now runs on `macos-15` (commit 9678a99); `main` gets the fix when #11 merges. |
+| CI | **Has not run since 2-Nov.** `macos-14` lost its hosted runners: every job was cancelled within a second (#11 on 12-Nov, `main` on 15-Dec). #11 now runs on `macos-15` (commit 9678a99): **green on 15-Dec**, release build and 93/93 tests. `main` gets the fix when #11 merges. |
 | Installed app (owner's Mac) | Built from `fix/macos27` and installed 12-Nov, signed with the stable local identity "Klip Code Signing". Running. |
 | Whisper model | Not on disk. The first voice note downloads ~632 MB into `~/Documents/huggingface/...` (see question 2). |
 
@@ -49,7 +49,7 @@ passes the swift-testing plugin path. With Xcode installed, `main` builds as bef
    - Options: (a) merge once CI on `macos-15` is green; (b) keep it open and build from the branch; (c) split area text out.
    - Recommendation: (a). (b) leaves `main` unbuildable on current macOS and CI dead on `main`. (c) costs a rebase for no gain:
      area text has its own tests.
-   - Missing: a green CI run on #11 and the owner's OK.
+   - Missing: only the owner's OK. CI on #11 is green (15-Dec, macos-15, 93/93 tests).
 2. **Where does the Whisper model live?**
    - Context: WhisperKit downloads into `~/Documents`, which is synced and evicted by iCloud on the owner's Mac. An evicted
      model makes the first transcription hang while it downloads again.
