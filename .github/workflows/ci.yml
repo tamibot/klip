@@ -17,9 +17,10 @@ concurrency:
 
 jobs:
   build-and-test:
-    # macos-14 is Klip's floor (Package.swift: platforms: [.macOS(.v14)]). Building on the oldest
-    # supported OS is the only way CI catches an API that quietly needs a newer SDK.
-    runs-on: macos-14
+    # macos-15 is the oldest hosted image left: macos-14 was retired and every job on it was cancelled
+    # within a second, with no runner (12-Nov and 15-Dec 2026). Klip's floor is still macOS 14
+    # (Package.swift: platforms: [.macOS(.v14)]); the deployment target, not the runner, enforces it.
+    runs-on: macos-15
 
     steps:
       - uses: actions/checkout@v4
