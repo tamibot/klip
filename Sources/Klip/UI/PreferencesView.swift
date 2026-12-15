@@ -11,14 +11,14 @@ struct PreferencesView: View {
     // capture via trimAndSave, so the new limit applies as new items arrive.
     var onMaxItemsChange: () -> Void
 
-    @State private var launchAtLogin = LoginItem.shared.isEnabledOrPending
-    @State private var loginError: String?
-    @State private var accessibilityGranted = Paster.hasAccessibilityPermission
+    @StateVar private var launchAtLogin = LoginItem.shared.isEnabledOrPending
+    @StateVar private var loginError: String?
+    @StateVar private var accessibilityGranted = Paster.hasAccessibilityPermission
 
     /// Words mined from the history, waiting to be picked. nil = the user hasn't asked yet (nothing is
     /// shown); empty = asked and nothing came back. They are never written into the setting on their own.
-    @State private var vocabSuggestions: [String]?
-    @State private var vocabMining = false
+    @StateVar private var vocabSuggestions: [String]?
+    @StateVar private var vocabMining = false
 
     // Dictation/audio languages passed to the transcriber (endonyms). "" = auto-detect.
     private let dictationLanguages = DictationLanguage.all
@@ -148,6 +148,8 @@ struct PreferencesView: View {
                 }
                 VStack(alignment: .leading, spacing: 8) {
                     Text(L10n.t("prefs.vocab.label")).font(.headline)
+                    Toggle(L10n.t("prefs.vocab.enable"), isOn: $settings.transcriptionVocabularyEnabled)
+                    Text(L10n.t("prefs.vocab.enable.info")).font(.caption).foregroundStyle(.secondary)
                     // Empty title + labelsHidden: with a non-empty title the grouped Form renders it as a
                     // leading label and squeezes the field into a cramped trailing column.
                     TextField("", text: $settings.transcriptionVocabulary,

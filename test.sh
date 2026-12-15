@@ -21,12 +21,19 @@ CLT="${DEVELOPER_DIR:-$(xcode-select -p)}"
 FW="$CLT/Library/Developer/Frameworks"
 LIB="$CLT/Library/Developer/usr/lib"
 
+# Command Line Tools 27 moved swift-testing's macro plugin to host/plugins/testing, which SwiftPM doesn't search.
+PLUGIN_ARGS=()
+if [ -d "$CLT/usr/lib/swift/host/plugins/testing" ]; then
+    PLUGIN_ARGS=(-Xswiftc -plugin-path -Xswiftc "$CLT/usr/lib/swift/host/plugins/testing")
+fi
+
 if [ ! -d "$FW/Testing.framework" ]; then
     echo "==> Testing.framework not found under $FW — running plain 'swift test'."
     exec swift test "$@"
 fi
 
 exec swift test \
+    ${PLUGIN_ARGS[@]+"${PLUGIN_ARGS[@]}"} \
     -Xswiftc -F -Xswiftc "$FW" \
     -Xlinker -rpath -Xlinker "$FW" \
     -Xlinker -rpath -Xlinker "$LIB" \

@@ -49,7 +49,7 @@ Nothing to press. Every text and image copy lands in the history, grouped by day
 `⌥⇧S`, select the content area. Klip winds the page back to its top, then scrolls and stitches its own way down to the end — one long image. The rewind matters because you scrolled to *find* the thing; without it the capture would start mid-page and stop after one frame.
 
 **6. Explaining the prompt out loud is faster than typing it.**
-`⌥⇧R`, talk, `⌥⇧R` again. Transcription runs in the background — start another recording immediately. The text lands in history, the audio stays with it. Add your stack's jargon to Context words (GitHub, React, Supabase, webhook) and the proper nouns come out spelled right.
+`⌥⇧R`, talk, `⌥⇧R` again. Transcription runs in the background — start another recording immediately. The text lands in history, the audio stays with it. Context words (GitHub, React, Supabase, webhook) can help proper nouns come out spelled right; they are off by default, because a Whisper prompt can make the model skip stretches of audio.
 
 **7. You bundle the context.**
 Hit the ☑ icon in the header, tick the error, the screenshot and the config snippet, and combine them into a PDF (one page per item), a ZIP, or a collection for this task.
@@ -63,7 +63,7 @@ Loop closed. Everything you touched is still in the history tomorrow.
 
 ## 📦 Install
 
-- macOS 14 (Sonoma)+ — tested on macOS 26, Apple Silicon.
+- macOS 14 (Sonoma)+ — tested on macOS 26 and 27, Apple Silicon.
 - Xcode Command Line Tools only, no full Xcode:
 
 ```bash
@@ -203,7 +203,7 @@ Automatic text and image history · instant search with match highlighting and f
 - **Record** (`⌥⇧R`) or **upload files** (`⌥⇧O`): audio (m4a, m4b, mp3, wav, WhatsApp `.opus`, ogg, flac…) and video (mp4, mov, mkv, webm…), whose audio track Klip extracts first.
 - **Transcription runs on-device with Whisper (WhisperKit on Core ML). No key, nothing uploaded** — the model downloads once on first use (Tiny ~75 MB · Base ~145 MB · Small ~464 MB · Large v3 Turbo compact ~616 MB · Large v3 Turbo full ~3.0 GB), then works offline.
 - It runs in the background, so you can start another recording immediately. The **original audio is kept** with duration and a progress bar: play it, reveal it in Finder, retry a failed transcription. (Videos are not stored — only their text.)
-- **Per-upload language override**, dictation language with auto-detect, and **context words** — list brands or jargon (GitHub, React, Supabase, webhook) so proper nouns come out spelled right.
+- **Per-upload language override**, dictation language with auto-detect, and opt-in **context words** — list brands or jargon (GitHub, React, Supabase, webhook) to help proper nouns come out spelled right (off by default: a prompt can make Whisper skip stretches of audio).
 - **Meeting notes** (`⌥⇧M`) on any call — Zoom, Meet, Teams, FaceTime. Records your microphone **and** the system audio. No bot joins, nobody sees a recorder. Stop with `⌥⇧M` again, or it stops itself after 15 continuous minutes of silence on both sources. Each track is transcribed separately and interleaved chronologically into a "Me:" / "Them:" transcript. Lands in history as `Meeting — Jul 9, 2:03 PM` (renamable), audio kept and playable, retry on failure.
 
 ### Built for pasting into AI
@@ -266,7 +266,7 @@ Good places to start:
 - **A "copy for X" formatter.** `Markdownify.swift` already turns a clip into WhatsApp or email shapes; another target is one function plus a menu entry.
 - **A language pass.** `L10n.swift` holds eight tables. They must stay key-complete with each other and duplicate-free — a duplicate key in a dict literal traps at *launch*, not at compile time.
 
-It builds with just the Command Line Tools (`swift build`), so there is nothing to set up. Code and comments are in English. Run the tests with `./test.sh` — 70 of them, in 12 suites, all pure logic. Every push to `main` and every pull request against it runs `./build.sh` and `./test.sh` on macOS 14 — results in the repo's [Actions tab](https://github.com/tamibot/klip/actions).
+It builds with just the Command Line Tools (`swift build`), so there is nothing to set up. Code and comments are in English. One rule keeps that true on macOS 27: **use `@StateVar`, not `@State`, in SwiftUI views.** The macOS 27 SDK turns `@State` into a macro whose plugin (`SwiftUIMacros`) ships only with full Xcode; `StateVar` (`Sources/Klip/UI/StateCompat.swift`) names the same `State` property wrapper, so it behaves identically on every SDK, and `./build.sh` stops on a stray `@State`. Run the tests with `./test.sh` — 93 of them, in 16 suites, all pure logic. Every push to `main` and every pull request against it runs `./build.sh` and `./test.sh` on macOS 15, the oldest hosted runner GitHub still offers — results in the repo's [Actions tab](https://github.com/tamibot/klip/actions).
 
 > **Anyone touching panel or window material should read `DESIGN.md` first** — the glass breaks in ways that fail silently.
 
