@@ -13,11 +13,11 @@ struct UploadView: View {
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
-    @State private var hovering = false
+    @StateVar private var hovering = false
     /// true after a drop with no accepted file: shows the "unsupported format" caption under the drop zone.
-    @State private var dropRejected = false
+    @StateVar private var dropRejected = false
     /// nil = follow the global/platform language (stays reactive); set = override for this upload session.
-    @State private var languageOverride: String?
+    @StateVar private var languageOverride: String?
     private var effectiveLanguage: String { languageOverride ?? settings.transcriptionLanguage }
 
     // Audio extensions accepted for upload; .m4b is treated as .m4a.

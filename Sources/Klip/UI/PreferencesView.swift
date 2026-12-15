@@ -11,14 +11,14 @@ struct PreferencesView: View {
     // capture via trimAndSave, so the new limit applies as new items arrive.
     var onMaxItemsChange: () -> Void
 
-    @State private var launchAtLogin = LoginItem.shared.isEnabledOrPending
-    @State private var loginError: String?
-    @State private var accessibilityGranted = Paster.hasAccessibilityPermission
+    @StateVar private var launchAtLogin = LoginItem.shared.isEnabledOrPending
+    @StateVar private var loginError: String?
+    @StateVar private var accessibilityGranted = Paster.hasAccessibilityPermission
 
     /// Words mined from the history, waiting to be picked. nil = the user hasn't asked yet (nothing is
     /// shown); empty = asked and nothing came back. They are never written into the setting on their own.
-    @State private var vocabSuggestions: [String]?
-    @State private var vocabMining = false
+    @StateVar private var vocabSuggestions: [String]?
+    @StateVar private var vocabMining = false
 
     // Dictation/audio languages passed to the transcriber (endonyms). "" = auto-detect.
     private let dictationLanguages = DictationLanguage.all

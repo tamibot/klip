@@ -21,13 +21,7 @@ CLT="${DEVELOPER_DIR:-$(xcode-select -p)}"
 FW="$CLT/Library/Developer/Frameworks"
 LIB="$CLT/Library/Developer/usr/lib"
 
-# Command Line Tools 27: the macOS 27 SDK needs SwiftUI macros that ship only with Xcode (same fallback
-# as build.sh), and swift-testing's macro plugin moved to host/plugins/testing, which SwiftPM doesn't search.
-if [ -z "${SDKROOT:-}" ] && [ ! -d "$CLT/Platforms" ] \
-   && [ ! -e "$CLT/usr/lib/swift/host/plugins/libSwiftUIMacros.dylib" ] \
-   && [ -d "$CLT/SDKs/MacOSX26.sdk" ]; then
-    export SDKROOT="$(cd "$CLT/SDKs/MacOSX26.sdk" && pwd -P)"
-fi
+# Command Line Tools 27 moved swift-testing's macro plugin to host/plugins/testing, which SwiftPM doesn't search.
 PLUGIN_ARGS=()
 if [ -d "$CLT/usr/lib/swift/host/plugins/testing" ]; then
     PLUGIN_ARGS=(-Xswiftc -plugin-path -Xswiftc "$CLT/usr/lib/swift/host/plugins/testing")

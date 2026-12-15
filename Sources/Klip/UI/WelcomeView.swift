@@ -33,18 +33,18 @@ struct WelcomeView: View {
     var onStart: () -> Void
 
     /// Drives the staggered fade-in of the feature rows on first appear (visual only).
-    @State private var rowsVisible = false
+    @StateVar private var rowsVisible = false
 
     // Live permission state, keyed by the System Settings pane (one key per row — see `Pane`).
     // Refreshed when the window becomes key again, so returning from System Settings updates the rows.
-    @State private var granted: Set<String> = []
-    @State private var pending: Set<String> = []   // an ask is in flight (row shows a spinner)
-    @State private var bounced: Set<String> = []   // the ask was a no-op, we sent them to System Settings
+    @StateVar private var granted: Set<String> = []
+    @StateVar private var pending: Set<String> = []   // an ask is in flight (row shows a spinner)
+    @StateVar private var bounced: Set<String> = []   // the ask was a no-op, we sent them to System Settings
 
     // Speech model (offered, never a gate).
-    @State private var modelReady = false
-    @State private var modelProgress: Double?      // non-nil while downloading
-    @State private var modelFailed = false
+    @StateVar private var modelReady = false
+    @StateVar private var modelProgress: Double?      // non-nil while downloading
+    @StateVar private var modelFailed = false
 
     /// The Privacy anchors of the three permissions Klip asks for up front. Also the row identity.
     private enum Pane {

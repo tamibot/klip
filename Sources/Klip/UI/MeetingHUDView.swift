@@ -11,9 +11,9 @@ struct MeetingHUDView: View {
     /// Asks the panel to resize for the compact/expanded layout.
     var onToggleCompact: (Bool) -> Void
 
-    @State private var compact = false
+    @StateVar private var compact = false
     /// Last time the system side showed real signal — drives the "no meeting audio yet" hint.
-    @State private var lastSystemSignal = Date()
+    @StateVar private var lastSystemSignal = Date()
 
     private var mmss: String {
         let s = Int(recorder.elapsed)

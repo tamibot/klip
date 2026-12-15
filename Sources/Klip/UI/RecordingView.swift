@@ -9,7 +9,7 @@ struct RecordingView: View {
     var onClose: () -> Void
 
     /// Armed by the first Cancel/Esc on a long recording: the button reads "Discard?" until it auto-resets.
-    @State private var confirmDiscard = false
+    @StateVar private var confirmDiscard = false
 
     /// Long recordings (>10 s) need a second Cancel/Esc within ~3 s — one stray Esc shouldn't
     /// destroy minutes of audio. Short recordings keep the instant cancel. The Cancel buttons carry

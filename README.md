@@ -146,13 +146,10 @@ Two things no script may touch, both printed again when it finishes:
 ### Development
 
 ```bash
-./build.sh debug && open Klip.app
+swift build
+swift run Klip
 ./test.sh
 ```
-
-On macOS 27 with only the Command Line Tools, plain `swift build` fails (`plugin for module 'SwiftUIMacros' not found`):
-the macOS 27 SDK needs SwiftUI macros that ship only with Xcode. `build.sh` and `test.sh` build against the macOS 26 SDK the
-Command Line Tools still carry; for a bare `swift build`, set `SDKROOT` to that SDK yourself. With Xcode installed, nothing changes.
 
 ---
 
@@ -269,7 +266,7 @@ Good places to start:
 - **A "copy for X" formatter.** `Markdownify.swift` already turns a clip into WhatsApp or email shapes; another target is one function plus a menu entry.
 - **A language pass.** `L10n.swift` holds eight tables. They must stay key-complete with each other and duplicate-free — a duplicate key in a dict literal traps at *launch*, not at compile time.
 
-It builds with just the Command Line Tools (`./build.sh`), so there is nothing to set up. Code and comments are in English. Run the tests with `./test.sh` — 93 of them, in 16 suites, all pure logic. Every push to `main` and every pull request against it runs `./build.sh` and `./test.sh` on macOS 15, the oldest hosted runner GitHub still offers — results in the repo's [Actions tab](https://github.com/tamibot/klip/actions).
+It builds with just the Command Line Tools (`swift build`), so there is nothing to set up. Code and comments are in English. One rule keeps that true on macOS 27: **use `@StateVar`, not `@State`, in SwiftUI views.** The macOS 27 SDK turns `@State` into a macro whose plugin (`SwiftUIMacros`) ships only with full Xcode; `StateVar` (`Sources/Klip/UI/StateCompat.swift`) names the same `State` property wrapper, so it behaves identically on every SDK, and `./build.sh` stops on a stray `@State`. Run the tests with `./test.sh` — 93 of them, in 16 suites, all pure logic. Every push to `main` and every pull request against it runs `./build.sh` and `./test.sh` on macOS 15, the oldest hosted runner GitHub still offers — results in the repo's [Actions tab](https://github.com/tamibot/klip/actions).
 
 > **Anyone touching panel or window material should read `DESIGN.md` first** — the glass breaks in ways that fail silently.
 

@@ -58,18 +58,18 @@ struct HistoryView: View {
     var onDragSession: () -> Void
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var search = ""
+    @StateVar private var search = ""
     @FocusState private var searchFocused: Bool
-    @State private var filter: HistoryFilter = .all
-    @State private var collectionFilter: String?
-    @State private var selecting = false
-    @State private var selectedBatch: Set<UUID> = []
+    @StateVar private var filter: HistoryFilter = .all
+    @StateVar private var collectionFilter: String?
+    @StateVar private var selecting = false
+    @StateVar private var selectedBatch: Set<UUID> = []
     /// Origin of a Shift-click range. Every plain check (and the Cmd-click that opens batch mode) moves
     /// it; Shift-click itself never does, so repeated Shift-clicks re-extend from the same row.
-    @State private var batchAnchor: UUID?
-    @State private var ocrResultID: UUID?
-    @State private var ocrText = ""
-    @State private var ocrRunning = false
+    @StateVar private var batchAnchor: UUID?
+    @StateVar private var ocrResultID: UUID?
+    @StateVar private var ocrText = ""
+    @StateVar private var ocrRunning = false
 
     static let appLogo: NSImage? = {
         if let url = Bundle.main.url(forResource: "AppIcon", withExtension: "icns"),
@@ -559,17 +559,17 @@ struct ItemRow: View {
     var onDragSession: () -> Void = {}
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var hovering = false
-    @State private var revealed = false
+    @StateVar private var hovering = false
+    @StateVar private var revealed = false
     /// Counts the reveals started from the rotor action, so a pending re-mask can tell whether it still
     /// owns the row (same shape as `copyGeneration` below).
-    @State private var revealToken = 0
+    @StateVar private var revealToken = 0
     /// Counts every copy click. Rapid clicks must each get their own bounce + tick, and each pending
     /// revert must be able to tell whether it still owns the icon — a Bool can't express either.
-    @State private var copyGeneration = 0
-    @State private var videoThumb: NSImage?
+    @StateVar private var copyGeneration = 0
+    @StateVar private var videoThumb: NSImage?
     /// The generation whose checkmark is on screen (0 = showing the copy glyph).
-    @State private var shownCopyGeneration = 0
+    @StateVar private var shownCopyGeneration = 0
 
     private var isCredential: Bool { item.isCredential == true }
     private var hasText: Bool { !(item.text?.isEmpty ?? true) }
